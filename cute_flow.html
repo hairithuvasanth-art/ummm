@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Question! 🤔</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fef1b7; /* Minion Yellow Light */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 4px solid #ff6b81; /* Cute Pink Border */
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .minion-img {
+            width: 180px;
+            height: auto;
+            margin: 15px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+        }
+
+        .btn {
+            background-color: #ff6b81; /* Pink */
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #ff4757;
+        }
+
+        .btn-no {
+            background-color: #3498db; /* Minion Blue */
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-no:hover {
+            background-color: #2980b9;
+        }
+
+        #result {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff4757;
+            margin-top: 20px;
+            display: none;
+            animation: popIn 0.3s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Question Section -->
+        <div id="quiz-section">
+            <h2>Do u think I'm obsessed with u? 🥺</h2>
+            
+            <!-- Real Minion holding a heart -->
+            <img class="minion-img" src="https://i.pinimg.com/originals/82/3c/62/823c6214c77609a06634571de79486ad.png" alt="Minion holding a heart">
+
+            <div class="btn-container">
+                <button class="btn btn-yes" onclick="showResult()">Yes</button>
+                <button class="btn btn-no" onclick="showResult()">No</button>
+            </div>
+        </div>
+
+        <!-- Secret Response Section -->
+        <div id="result">I hate u ❤️</div>
+    </div>
+
+    <script>
+        function showResult() {
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
